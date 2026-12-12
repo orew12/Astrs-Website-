@@ -1,0 +1,37 @@
+body {
+     font-family: "JetBrains Mono", monospace;
+     margin: 0;
+     padding: 24px 12px;
+     background-color: #f7c6d0;
+
+}
+* {
+     box-sizing: border-box;
+}
+.site-wrapper {
+     display: flex;
+     justify-content: center;
+     align-items: flex-start;
+     gap: 16px;
+}
+.main-container {
+     width: 100%;
+     max-width: 780px;
+     min-height: 600px;
+     background-color: #f9d5dc;
+     border: 2px solid #1e1e1e;
+     box-shadow: 4px 4px 4px 0px #1e1e1e;
+     padding: 16px;
+}
+.side-ad {
+     width: 110px;
+     min-height: 300px;
+     border: 2px solid #1e1e1e;
+     background-color: #f9d5dc;
+     padding: 8px;
+}
+@ media (max-width : 1040px) {
+     .side-ad {
+          display: none;
+     }
+}
