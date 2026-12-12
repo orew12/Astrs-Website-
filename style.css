@@ -55,3 +55,25 @@ ul {
      border-bottom: 2px solid #1e1e1e;
      
 }
+a.nav-btn,
+a.nav-btn:visited {
+     color: #1e1e1e;
+     text-decoration: none;
+}
+.outgoing-box {
+     padding: 12px 16px;
+     border-bottom: 2px solid #1e1e1e;
+}
+.main-content {
+     flex: 1;
+     padding: 16px 20px;
+}
+.tab-panel {
+     display: none;
+}
+.tab-panel.active {
+     display: block;
+}
+.nav-btn.active {
+     text-decoration: underline;
+}
