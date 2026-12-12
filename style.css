@@ -1,7 +1,6 @@
 body {
      font-family: "JetBrains Mono", monospace;
      margin: 0;
-     padding: 24px 12px;
      background-color: #f7c6d0;
      min-height: 100vh;
      display:flex;
@@ -9,6 +8,7 @@ body {
      align-items: center;
      padding: 32px 16px;
 }
+
 * {
      box-sizing: border-box;
 }
@@ -16,6 +16,7 @@ body {
      position: relative;
      width: 780px;
      max-width: 100%;
+     display: flex;
      min-height: 600px;
      background-color: #f9d5dc;
      border: 2px solid #1e1e1e;
@@ -27,4 +28,10 @@ body {
      inset: -6px;
      border: 1.5px solid #1e1e1e;
      pointer-events: none;
+}
+
+.sidebar {
+     width: 160px;
+     border-right: 2px solid #1e1e1e;
+     height: 100%;
 }
