@@ -44,6 +44,7 @@ if(monthYearLabel && calDays && prevBtn && nextBtn) {
           for (let day = 1;
                day <= daysInMonth; 
                day++
+
           ) {
                const cell = document.createElement("span");
                cell.className = "cal-day";
@@ -56,8 +57,11 @@ if(monthYearLabel && calDays && prevBtn && nextBtn) {
                ) {
                     cell.classList.add("today");
                }
+               if (key === selectedKey) {
+                    cell.classList.add("selected");
+               }
                cell.addEventListener("click", () => {
-                    selectedKey === key;
+                    selectedKey = key;
                     if (currentDateText) {
                          currentDateText.textContent = `${monthNames[viewMonth]} ${day}`;
                     } renderCalendar();
