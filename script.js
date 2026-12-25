@@ -80,6 +80,7 @@ if(monthYearLabel && calDays && prevBtn && nextBtn) {
      nextBtn.addEventListener("click", () => {
           viewMonth++;
           if(viewMonth >11 ) {
+          viewMonth = 0;
           viewYear++;
           }
           renderCalendar();
