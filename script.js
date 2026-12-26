@@ -91,19 +91,19 @@ const MIRACULOUS_TRACKS = [
      { 
           title: "Miraculous Ladybug Theme Song",
           label: "Theme ♪",
-          videoId: "MIRACULOUS_VIDEO_ID"
+          videoId: "YOUR_REAL_11_CHAR_ID"
      }
 ];
 let ytMusicPlayer = null;
 let musicIndex = 0;
 let musicTimer = null;
 (function loadYouTubeMusicAPI() {
-     if (window.YT && window.YT.player) {
+     if (window.YT && window.YT.Player) {
           initYouTubeMusicPlayer();
           return;
      }
-     const prevReady = window.onYoutubeIframeAPIReady;
-     window.onYoutubeIframeAPIReady = function () {
+     const prevReady = window.onYouTubeIframeAPIReady;
+     window.onYouTubeIframeAPIReady = function () {
           if (typeof prevReady === "function") prevReady();
           initYouTubeMusicPlayer();
      };
@@ -116,13 +116,77 @@ let musicTimer = null;
 function initYouTubeMusicPlayer() {
      if (!document.getElementById("yt-music-player")) return;
      ytMusicPlayer = new YT.Player("yt-music-player", {
-          height: "0", width: "0", videoId: MIRACULOUS_TRACKS[musicIndex].videoId, 
+          height: "1", width: "1", videoId: MIRACULOUS_TRACKS[musicIndex].videoId, 
           playerVars: {
-               playsinline: 1
+               playsinline: 1,
+               origin: window.location.origin
           },
           events: {
-               onReady: syncMusicLabels,
-               onStateChange: onMusicStateChange
+               onReady: (e) => {
+                    e.target.setVolume(100);
+                    syncMusicLabels();
+               },
+               onStageChange: onMusicStateChange,
+               onError: (e) => console.error("YT music Error", e.data)
           }
      });
 }
+function formatMusicTime(seconds) {
+     const safe = Math.max(0, Math.floor(seconds || 0));
+     const mins = String(Math.floor(safe / 60)).padStart(2, "0");
+     const secs = String(safe % 60).padStart(2,"0"
+     );
+     return `${mins}:${secs}`;
+}
+function syncMusicLabels() {
+     const track = MIRACULOUS_TRACKS[musicIndex];
+     const trackEl = document.getElementById("music-track");
+     const titleEl = document.getElementById("music-title");
+     if (trackEl) trackEl.textContent = ` ${track.label} `;
+     if (titleEl) titleEl.textContent = ` ${track.title}`;
+}
+function stopMusicTimer() {
+     if (musicTimer !== null) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+     }
+}
+function onMusicStateChange(event) {
+     const pauseBtn = document.getElementById("music-pause");
+     const timeEl = document.getElementById("music-time");
+     stopMusicTimer();
+     if (event.data === YT.PlayerState.PLAYING) {
+          if (pauseBtn) pauseBtn.textContent = "⏸";
+          musicTimer = setInterval(() => {
+               if (ytMusicPlayer && timeEl && typeof ytMusicPlayer.getCurrentTime === "function") {
+                    timeEl.textContent = ` ${formatMusicTime(ytMusicPlayer.getCurrentTime())} `;
+               }
+          }, 500);
+     } else if (pauseBtn) {
+          pauseBtn.textContent = "▶";
+     }
+}
+function switchMusicTrack(step) {
+     musicIndex = (musicIndex + step + MIRACULOUS_TRACKS.length) % MIRACULOUS_TRACKS.length;
+     syncMusicLabels();
+     const timeEl = document.getElementById("music-time");
+     if (timeEl) timeEl.textContent = "00:00";
+     if (ytMusicPlayer && typeof ytMusicPlayer.loadVideoById === "function"
+     ) {
+          ytMusicPlayer.loadVideoById(MIRACULOUS_TRACKS[musicIndex].videoId);
+     }
+}
+document.getElementById("music-pause")?.addEventListener("click", () => 
+{
+     if (!ytMusicPlayer || typeof ytMusicPlayer.getPlayerState !== "function") return;
+     ytMusicPlayer.unMute();
+     ytMusicPlayer.setVolume(100);
+  if (ytMusicPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+    ytMusicPlayer.pauseVideo();
+  } else {
+    ytMusicPlayer.playVideo();
+  }
+});
+
+document.getElementById("music-prev")?.addEventListener("click", () => switchMusicTrack(-1));
+document.getElementById("music-next")?.addEventListener("click", () => switchMusicTrack(1));
