@@ -87,3 +87,42 @@ if(monthYearLabel && calDays && prevBtn && nextBtn) {
      });
      renderCalendar();
 }
+const MIRACULOUS_TRACKS = [
+     { 
+          title: "Miraculous Ladybug Theme Song",
+          label: "Theme ♪",
+          videoId: "MIRACULOUS_VIDEO_ID"
+     }
+];
+let ytMusicPlayer = null;
+let musicIndex = 0;
+let musicTimer = null;
+(function loadYouTubeMusicAPI() {
+     if (window.YT && window.YT.player) {
+          initYouTubeMusicPlayer();
+          return;
+     }
+     const prevReady = window.onYoutubeIframeAPIReady;
+     window.onYoutubeIframeAPIReady = function () {
+          if (typeof prevReady === "function") prevReady();
+          initYouTubeMusicPlayer();
+     };
+     if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+     }
+})();
+function initYouTubeMusicPlayer() {
+     if (!document.getElementById("yt-music-player")) return;
+     ytMusicPlayer = new YT.Player("yt-music-player", {
+          height: "0", width: "0", videoId: MIRACULOUS_TRACKS[musicIndex].videoId, 
+          playerVars: {
+               playsinline: 1
+          },
+          events: {
+               onReady: syncMusicLabels,
+               onStateChange: onMusicStateChange
+          }
+     });
+}
